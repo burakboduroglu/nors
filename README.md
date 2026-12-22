@@ -140,6 +140,7 @@ publishes through `.github/workflows/release.yml`.
 bun --cwd web install
 bun run build      # root script — emits pb_public/nors/
 bun run dev        # local UI; /api proxied to :8090 (NORS_PB_PORT to move it)
+bun run lint       # Biome, lint only; fetched by bunx, nothing to install
 ```
 
 Against a tunneled production box: `ssh -N -L 8090:127.0.0.1:8090 host`,
