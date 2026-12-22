@@ -1,0 +1,93 @@
+name: Release Please
+
+# One file on purpose: npm trusted publishing is registered for this workflow
+# file name, so the publish job has to live here rather than in a called
+# workflow. A manual run publishes an existing tag again (for example after a
+# failed publish) and skips release-please.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to publish
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+
+  release:
+    name: Publish to npm
+    needs: release-please
+    if: ${{ always() && (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      # OIDC identity for trusted publishing and provenance.
+      id-token: write
+    env:
+      TAG: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      # Trusted publishing needs npm 11.5.1 or later, which Node 24 ships.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Failing here is recoverable. Failing after npm publish costs a version
+      # number, because npm never lets one be reused.
+      - name: Check the tag matches the package version
+        run: |
+          tag="${TAG#v}"
+          pkg=$(node -p "require('./package.json').version")
+          echo "tag=$tag package.json=$pkg"
+          test "$tag" = "$pkg"
+
+      # The dependencies and the lockfile live in web/; the root has neither.
+      - run: bun install --frozen-lockfile
+        working-directory: web
+
+      - run: bun run lint
+
+      - run: bun run build
+
+      - name: Check the CLI reports the released version
+        run: |
+          expected=$(node -p "require('./package.json').version")
+          actual=$(node bin/nors.js --version)
+          echo "package.json=$expected cli=$actual"
+          test "$expected" = "$actual"
+
+      # No token: npm trusts this workflow file through OIDC (trusted
+      # publishing), and the publish gets provenance automatically. prepack
+      # rebuilds pb_public/nors/ so the tarball carries a fresh page.
+      - name: Publish to npm
+        run: npm publish --access public
