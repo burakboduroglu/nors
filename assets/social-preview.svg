@@ -1,0 +1,88 @@
+<!--
+  GitHub social preview card, 1280x640. The SVG is the source; regenerate the PNG with:
+    rsvg-convert -w 1280 -h 640 assets/social-preview.svg -o assets/social-preview.png
+  GitHub has no API for the social preview, so the PNG is uploaded by hand under
+  Settings > General > Social preview.
+-->
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111B25"/><stop offset="0.55" stop-color="#0B0F14"/><stop offset="1" stop-color="#080A0D"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="640" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6EC8FF" stop-opacity="0.13"/><stop offset="1" stop-color="#6EC8FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="termShadow" x="-30%" y="-30%" width="170%" height="170%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="30" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <!-- mark: assets/nors-mark.svg, scaled to 96px with rounded corners -->
+  <g transform="translate(88, 96) scale(0.09375)">
+    <rect width="1024" height="1024" rx="232" fill="#0B0D10"/>
+    <rect x="212" y="212" width="600" height="600" rx="40" fill="#B9E4FF"/>
+    <path d="M512 430 V530 M372 530 H652 M372 530 V600 M652 530 V600" fill="none" stroke="#0B0D10" stroke-width="36" stroke-linecap="square"/>
+    <g fill="#0B0D10">
+      <rect x="432" y="300" width="160" height="140" rx="16"/>
+      <rect x="292" y="590" width="160" height="140" rx="16"/>
+      <rect x="572" y="590" width="160" height="140" rx="16"/>
+    </g>
+    <g fill="#6EC8FF">
+      <rect x="460" y="328" width="104" height="84" rx="8"/>
+      <rect x="320" y="618" width="104" height="84" rx="8"/>
+      <rect x="600" y="618" width="104" height="84" rx="8"/>
+    </g>
+  </g>
+
+  <text x="88" y="292" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+        font-size="80" font-weight="700" fill="#FFFFFF" letter-spacing="-2">nors</text>
+
+  <text x="90" y="352" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+        font-size="29" font-weight="500" fill="#D6E9F7">Personal ops notes that ride a</text>
+  <text x="90" y="394" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+        font-size="29" font-weight="500" fill="#8FA6B8">PocketBase instance you already run.</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+     font-size="22" font-weight="600" fill="#D9EFFF">
+    <rect x="90" y="456" width="144" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.08" stroke="#6EC8FF" stroke-opacity="0.45"/>
+    <text x="162" y="486" text-anchor="middle">No Docker</text>
+    <rect x="250" y="456" width="252" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.08" stroke="#6EC8FF" stroke-opacity="0.45"/>
+    <text x="376" y="486" text-anchor="middle">Markdown + Mermaid</text>
+    <rect x="518" y="456" width="90" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.08" stroke="#6EC8FF" stroke-opacity="0.45"/>
+    <text x="563" y="486" text-anchor="middle">MIT</text>
+  </g>
+
+  <text x="90" y="566" font-family="SF Mono, Menlo, Consolas, monospace"
+        font-size="19" fill="#6E879A">github.com/burakboduroglu/nors</text>
+
+  <!-- terminal -->
+  <g filter="url(#termShadow)">
+    <rect x="700" y="140" width="500" height="368" rx="16" fill="#0A0D12" stroke="#243342" stroke-width="1"/>
+  </g>
+  <rect x="700" y="140" width="500" height="44" rx="16" fill="#141C25"/>
+  <rect x="700" y="168" width="500" height="16" fill="#141C25"/>
+  <circle cx="726" cy="162" r="6" fill="#FF5F57"/>
+  <circle cx="748" cy="162" r="6" fill="#FEBC2E"/>
+  <circle cx="770" cy="162" r="6" fill="#28C840"/>
+  <text x="950" y="168" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace"
+        font-size="17" fill="#6F8698">nors</text>
+
+  <!-- The lines below are what bin/nors.js actually prints for its install
+       command; the printed steps are cut after the first sentence. -->
+  <g font-family="SF Mono, Menlo, Consolas, monospace" font-size="16" fill="#8FA6B8" xml:space="preserve">
+    <text x="726" y="228"><tspan fill="#6EC8FF">$</tspan><tspan fill="#E6F1F9"> bunx @burakboduroglu/nors install \</tspan></text>
+    <text x="726" y="254" fill="#E6F1F9">    /opt/pocketbase</text>
+
+    <text x="726" y="300">  wrote pb_migrations/</text>
+    <text x="726" y="326">  wrote pb_hooks/</text>
+    <text x="726" y="352">  wrote pb_public/nors/</text>
+
+    <text x="726" y="396" fill="#FFFFFF" font-weight="700">Installed into /opt/pocketbase</text>
+
+    <text x="726" y="442">Next, and none of it is automatic:</text>
+    <text x="726" y="468">  1. Restart PocketBase so the migration runs.</text>
+  </g>
+</svg>
