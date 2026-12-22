@@ -1,0 +1,73 @@
+name: Bug report
+description: Nors is broken or behaves unexpectedly
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do **not** use this form for security
+        issues — see [SECURITY.md](https://github.com/burakboduroglu/nors/blob/main/SECURITY.md).
+
+        Redact note content, hostnames and tokens before posting.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem, and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include command output, browser console or PocketBase logs if relevant.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Nors version
+      description: Output of `bunx @burakboduroglu/nors --version`, or the commit you built from.
+    validations:
+      required: true
+
+  - type: input
+    id: pocketbase
+    attributes:
+      label: PocketBase version
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Server OS and browser
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How did you install it?
+      options:
+        - Packaged CLI (bunx)
+        - Source checkout with deploy/install.sh
+        - Source checkout, files copied by hand
+    validations:
+      required: true
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where does it happen?
+      options:
+        - Web UI
+        - Install CLI
+        - Summary hook or Glance widget
+        - Seed import
+    validations:
+      required: true

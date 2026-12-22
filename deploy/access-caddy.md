@@ -1,33 +1,61 @@
-# Nors — Access + Caddy notes (penolox-server)
+# Access, Caddy and deploy
 
-Caddy already reverse-proxies everything to PocketBase on 127.0.0.1:8090,
-so `pb_public/nors/` is served at `/nors/` with no Caddyfile change —
-same as `/subs/`. `redir / /_/` does not touch subpaths.
+Example setup for a PocketBase host called `example-host`, serving
+`notes.example.com`. Replace both with your own names.
 
-## Cloudflare Access (dashboard, Burak pastes)
+## Caddy
 
-Mirror the `/subs` setup:
+Nors needs no route of its own: PocketBase serves `pb_public/nors/` at
+`/nors/`. The one rule to add keeps the loopback-only widget endpoint off the
+public side.
 
-1. Application for `bbp.burakboduroglu.com.tr/nors` — same PIN policy.
-2. Application for `bbp.burakboduroglu.com.tr/api/collections/nors_notes`.
-3. Keep the loopback-only widget endpoint off the edge:
-   `respond /api/nors/summary 404`. The staged deploy applies and validates
-   this guard before installing the PocketBase hook.
+```caddyfile
+notes.example.com {
+	respond /api/nors/summary 404
+	reverse_proxy 127.0.0.1:8090
+}
+```
+
+## Access control
+
+Put an auth layer in front of these paths, for example with Cloudflare Access:
+
+1. `notes.example.com/nors`
+2. `notes.example.com/api/collections/nors_notes`
+
+Apply the Caddy rule above before installing the PocketBase hook.
+
+## Deploy
+
+From the repository root on your workstation, stage and copy:
+
 ```bash
-# Mac: stage, send, install
-cd ~/Projects/nors && bun run build
+(cd web && bun install) && bun run build
 rm -rf /tmp/nors-stage && mkdir -p /tmp/nors-stage
 cp -r pb_migrations pb_hooks pb_public deploy/install.sh /tmp/nors-stage/
-scp -r /tmp/nors-stage hetzner:/tmp/
-ssh hetzner
-# on the box:
+scp -r /tmp/nors-stage example-host:/tmp/
+ssh example-host
+```
+
+Then, on `example-host`, install:
+
+```bash
 sudo /tmp/nors-stage/install.sh /tmp/nors-stage
 ```
 
-Seeds go through the API, not the installer:
+The installer defaults to `/opt/pocketbase` and the `pocketbase` service. For
+other values:
 
 ```bash
-# tunnel up, then on the Mac:
+sudo PB_DIR=/srv/pocketbase PB_SERVICE=pb /tmp/nors-stage/install.sh /tmp/nors-stage
+```
+
+## Seed notes
+
+Seeds go through the API, not the installer. With PocketBase reachable on
+`127.0.0.1:8090` (locally or through a tunnel):
+
+```bash
 NORS_PB_URL=http://127.0.0.1:8090 NORS_PB_EMAIL=... NORS_PB_PASSWORD=... \
   bun run import-seeds
 ```

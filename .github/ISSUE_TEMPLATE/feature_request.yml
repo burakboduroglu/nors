@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest something Nors should do
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nors is deliberately small: personal ops notes on a PocketBase you
+        already run. Proposals that keep it that way are the easiest to accept.
+
+        In-app LLM calls, public notes or team sharing, wiki search, a tag
+        graph, version history UI and reminders are out of scope.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the situation you hit, not the solution you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like it to do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      description: Including doing nothing.
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This adds no extra process, port or database
+        - label: This adds no outbound network requests
