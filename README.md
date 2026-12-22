@@ -143,6 +143,9 @@ bun run dev        # local UI; /api proxied to :8090 (NORS_PB_PORT to move it)
 bun run lint       # Biome, lint only; fetched by bunx, nothing to install
 ```
 
+The GitHub social preview is `assets/social-preview.png`, rendered from the
+SVG beside it and uploaded by hand under Settings > General > Social preview.
+
 Against a tunneled production box: `ssh -N -L 8090:127.0.0.1:8090 host`,
 then `bun run dev` — the browser stays on localhost, so neither CORS nor
 Cloudflare Access is in the path.
